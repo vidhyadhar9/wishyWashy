@@ -1,6 +1,7 @@
 const express = require('express');
 const user = require('./controller/user');
 const profile = require('./controller/profile');  
+const order = require('./controller/orders');
 const app = express();
 require('dotenv').config();
 const mongoose = require('mongoose');   
@@ -14,6 +15,7 @@ mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
 app.use(express.json());
 app.use('/user', user);
 app.use('/user', profile);
+app.use('/order', order);
 
 // Start the server
 app.listen(process.env.PORT, () => {

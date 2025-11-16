@@ -43,12 +43,12 @@ profileRouter.get('/placedOrders', async (req, res) => {
     }
     try{
         const decoded = jwt.verify(token, 'SecretKey');
-        const user = await User.findById(decoded.id).select('email'); //get email only
-        if (!user) {
-            return res.status(404).send({ message: "User not found" });
-        }
-        const { email } = user.email;
-        const ordersLists = await Orders.find({email: email});
+        const ordersLists = await Orders.find({userId: decoded.id}).select({'-userId':0,
+            '__v':0,
+            '_id':0,
+            'orders._id':0
+        })
+        //eleminate the userId field from the ordersLists
 
     return res.status(200).send({ message: "Placed orders are!" ,payload: ordersLists});
     }catch(err){

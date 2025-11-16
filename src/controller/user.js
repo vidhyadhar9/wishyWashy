@@ -45,13 +45,10 @@ authRouter.post('/login', async (req, res) => {
 
     try {
         const user = await User.findOne({ email });//this is the instanceof the user
-        console.log(user);
         if (!user) {
             return res.status(404).send({ message: "Invalid credentials" });
         }
         const isPasswordvalid  = await user.passWordValidation(password); 
-
-        console.log(isPasswordvalid);
 
         if (!isPasswordvalid) {
             return res.status(401).send({ message: "Invalid credentials" });
